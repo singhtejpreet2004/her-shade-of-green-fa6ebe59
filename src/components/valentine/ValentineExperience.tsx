@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import SoftWarning from "./SoftWarning";
 import TheTrap from "./TheTrap";
@@ -58,7 +58,7 @@ checking softness,
 examining color,
 judging sweetness.
 
-You don't settle for average mangoes.
+You don't settle for average fruits.
 
 So tell me…
 will you choose me
@@ -188,6 +188,32 @@ Just calm. 🤍`;
 /* ── MAIN EXPERIENCE ───────────────────────────────── */
 const ValentineExperience = () => {
   const [page, setPage] = useState(0);
+  const [musicStarted, setMusicStarted] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    const audio = new Audio("/blue-yung-kai.mp3");
+    audio.loop = true;
+    audio.volume = 0.3;
+    audioRef.current = audio;
+    return () => {
+      audio.pause();
+      audio.src = "";
+    };
+  }, []);
+
+  // Start music on first user interaction
+  useEffect(() => {
+    if (musicStarted) return;
+    const startMusic = () => {
+      if (audioRef.current) {
+        audioRef.current.play().catch(() => {});
+        setMusicStarted(true);
+      }
+    };
+    document.addEventListener("click", startMusic, { once: true });
+    return () => document.removeEventListener("click", startMusic);
+  }, [musicStarted]);
 
   const next = () => setPage((p) => p + 1);
   const back = () => setPage((p) => Math.max(0, p - 1));
@@ -197,7 +223,7 @@ const ValentineExperience = () => {
       case 0:
         return <SoftWarning key="w" onNext={next} />;
       case 1:
-        return <TheTrap key="t" onNext={next} />;
+        return <TheTrap key="t" onNext={next} onBack={back} />;
       case 2:
         return (
           <DayPage
@@ -303,19 +329,39 @@ const ValentineExperience = () => {
     }
   };
 
+  const toggleMusic = () => {
+    if (!audioRef.current) return;
+    if (audioRef.current.paused) {
+      audioRef.current.play().catch(() => {});
+    } else {
+      audioRef.current.pause();
+    }
+  };
+
   return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={page}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.8, ease: "easeInOut" }}
-        className="min-h-screen"
+    <>
+      {/* Music toggle */}
+      <button
+        onClick={toggleMusic}
+        className="fixed top-5 right-5 z-50 w-10 h-10 rounded-full flex items-center justify-center item-card !p-0 !gap-0 text-lg"
+        title="Toggle music"
       >
-        {renderPage()}
-      </motion.div>
-    </AnimatePresence>
+        🎵
+      </button>
+
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={page}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.8, ease: "easeInOut" }}
+          className="min-h-screen"
+        >
+          {renderPage()}
+        </motion.div>
+      </AnimatePresence>
+    </>
   );
 };
 

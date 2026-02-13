@@ -28,7 +28,7 @@ const KissDay = ({ onNext, onBack }: KissDayProps) => {
   );
 
   return (
-    <div className="page-kiss min-h-screen relative overflow-hidden flex items-center justify-center p-6">
+    <div className="page-kiss min-h-screen relative overflow-hidden flex items-center justify-center px-5 py-10 sm:p-6">
       <FloatingParticles />
       <BackButton onClick={onBack} />
 
@@ -50,12 +50,12 @@ const KissDay = ({ onNext, onBack }: KissDayProps) => {
         />
       ))}
 
-      <div className="relative z-10 text-center max-w-md">
+      <div className="relative z-10 text-center w-full max-w-sm sm:max-w-md">
         <motion.h1
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1 }}
-          className="font-script text-4xl md:text-5xl text-foreground mb-10"
+          className="font-script text-3xl sm:text-4xl md:text-5xl text-foreground mb-8 sm:mb-10"
         >
           💋 Kiss Day
         </motion.h1>
@@ -66,7 +66,7 @@ const KissDay = ({ onNext, onBack }: KissDayProps) => {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 + i * 1.3, duration: 0.8 }}
-            className="text-lg md:text-xl text-foreground mb-6 leading-relaxed whitespace-pre-line font-medium"
+            className="text-base sm:text-lg md:text-xl text-foreground mb-5 sm:mb-6 leading-relaxed whitespace-pre-line font-medium"
           >
             {text}
           </motion.p>
@@ -77,7 +77,7 @@ const KissDay = ({ onNext, onBack }: KissDayProps) => {
           animate={{ opacity: 1 }}
           transition={{ delay: 5 }}
           onClick={onNext}
-          className="btn-primary mt-6 text-lg"
+          className="btn-primary mt-4 sm:mt-6 text-base sm:text-lg"
         >
           One last thing… 💌
         </motion.button>

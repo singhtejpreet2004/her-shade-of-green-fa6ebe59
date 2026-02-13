@@ -80,7 +80,7 @@ const DayPage = ({
 
   return (
     <div
-      className={`${pageBg} min-h-screen relative overflow-hidden flex flex-col items-center justify-center p-6 py-20`}
+      className={`${pageBg} min-h-screen relative overflow-hidden flex flex-col items-center justify-center px-4 sm:px-6 py-16 sm:py-20`}
     >
       <FloatingParticles />
       {phase !== "message" && <BackButton onClick={onBack} />}
@@ -89,7 +89,7 @@ const DayPage = ({
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="font-script text-4xl md:text-5xl text-foreground mb-2 text-center"
+        className="font-script text-3xl sm:text-4xl md:text-5xl text-foreground mb-1 sm:mb-2 text-center"
       >
         {title}
       </motion.h1>
@@ -97,13 +97,13 @@ const DayPage = ({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.3 }}
-        className="text-muted-foreground mb-8 text-center max-w-sm text-sm md:text-base"
+        className="text-muted-foreground mb-6 sm:mb-8 text-center max-w-sm text-xs sm:text-sm md:text-base"
       >
         {subtitle}
       </motion.p>
 
       {phase !== "message" && (
-        <motion.div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4 max-w-2xl w-full">
+        <motion.div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3 md:gap-4 max-w-2xl w-full">
           {items.map((item, i) => (
             <motion.div
               key={item.name}
@@ -118,8 +118,8 @@ const DayPage = ({
                   : {}
               }
             >
-              <span className="text-3xl md:text-4xl">{item.emoji}</span>
-              <span className="text-xs md:text-sm font-semibold text-foreground text-center leading-tight">
+              <span className="text-2xl sm:text-3xl md:text-4xl">{item.emoji}</span>
+              <span className="text-[10px] sm:text-xs md:text-sm font-semibold text-foreground text-center leading-tight">
                 {item.name}
               </span>
             </motion.div>
@@ -133,7 +133,7 @@ const DayPage = ({
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="text-sm text-muted-foreground mt-4 font-medium"
+            className="text-xs sm:text-sm text-muted-foreground mt-3 sm:mt-4 font-medium"
           >
             hmm… try another one 💚
           </motion.p>

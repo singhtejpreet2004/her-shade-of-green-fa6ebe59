@@ -16,7 +16,7 @@ export const RainingEmojis = ({ emojis }: { emojis: string[] }) => {
         left: (i * 4.2 + 1) % 98,
         delay: (i * 0.35) % 6,
         duration: 4 + (i % 5) * 1.2,
-        size: 1.4 + (i % 4) * 0.25,
+        size: 1 + (i % 4) * 0.2,
       })),
     [emojis]
   );
@@ -52,7 +52,7 @@ const FullScreenMessage = ({
 
   return (
     <motion.div
-      className="message-overlay fixed inset-0 z-50 flex items-center justify-center p-6"
+      className="message-overlay fixed inset-0 z-50 flex items-center justify-center px-5 py-10 sm:p-6"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -60,14 +60,14 @@ const FullScreenMessage = ({
     >
       {rainingEmojis && <RainingEmojis emojis={rainingEmojis} />}
 
-      <div className="relative z-10 max-w-lg text-center">
+      <div className="relative z-10 max-w-lg w-full text-center">
         {paragraphs.map((p, i) => (
           <motion.p
             key={i}
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.55, duration: 0.6 }}
-            className="text-lg md:text-xl text-foreground mb-5 leading-relaxed font-medium whitespace-pre-line"
+            className="text-base sm:text-lg md:text-xl text-foreground mb-4 sm:mb-5 leading-relaxed font-medium whitespace-pre-line"
           >
             {p}
           </motion.p>
@@ -77,7 +77,7 @@ const FullScreenMessage = ({
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: paragraphs.length * 0.55 + 0.5 }}
           onClick={onNext}
-          className="btn-primary mt-6"
+          className="btn-primary mt-4 sm:mt-6"
         >
           {nextLabel}
         </motion.button>
